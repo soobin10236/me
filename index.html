@@ -1,0 +1,555 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이수빈 | Java 웹 애플리케이션 개발자 포트폴리오</title>
+    <style>
+        /* Base Reset & Typography */
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --text-color: #334155;
+            --text-dark: #0f172a;
+            --text-light: #64748b;
+            --bg-color: #ffffff;
+            --section-bg: #f8fafc;
+            --border-color: #e2e8f0;
+            --font-main: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans KR", sans-serif;
+        }
+
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-color);
+            line-height: 1.5;
+            /* Slightly tighter line height */
+            background-color: #f1f5f9;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Layout for A4 Printing */
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 20px auto;
+            padding: 12mm 15mm;
+            /* Reduced padding for more space */
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        @media print {
+            body {
+                background: white;
+                margin: 0;
+            }
+
+            .page {
+                box-shadow: none;
+                margin: 0;
+                padding: 10mm;
+                width: 100%;
+                max-width: none;
+                min-height: auto;
+            }
+
+            .timeline-item,
+            .project-card,
+            .info-card {
+                break-inside: avoid;
+            }
+        }
+
+        /* Header Section */
+        header {
+            display: flex;
+            gap: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1.2rem;
+            align-items: flex-start;
+        }
+
+
+
+        .header-content {
+            flex: 1;
+        }
+
+        .catchphrase {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.2rem;
+            line-height: 1.1;
+        }
+
+        .job-title {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-color);
+            flex-wrap: wrap;
+            margin-bottom: 0.8rem;
+        }
+
+        .summary-box {
+            background-color: var(--section-bg);
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .summary-item {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.3rem;
+            align-items: flex-start;
+        }
+
+        .summary-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary-icon {
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            border-left: 4px solid var(--primary-color);
+            padding-left: 0.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Experience (Full Width) */
+        .experience-section {
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item {
+            background: white;
+            /* border-left: 2px solid var(--border-color); */
+            /* padding-left: 1rem; */
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.4rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.4rem;
+        }
+
+        .timeline-company {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .timeline-period {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timeline-role {
+            font-size: 0.95rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc ul {
+            list-style: none;
+            padding-left: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            /* 2 columns for experience points to save space */
+            gap: 0.5rem 1.5rem;
+        }
+
+        .timeline-desc li {
+            position: relative;
+            padding-left: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        .timeline-desc li::before {
+            content: "•";
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Info Grid (Skills, Edu, Etc) */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            /* Skills get slightly more width */
+            gap: 1.5rem;
+            /* background: var(--section-bg); */
+            /* padding: 1.2rem; */
+            /* border-radius: 8px; */
+            /* border: 1px solid var(--border-color); */
+        }
+
+        .info-column h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.8rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.4rem;
+        }
+
+        .info-group {
+            margin-bottom: 1rem;
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .skill-tag {
+            background: var(--section-bg);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .edu-item,
+        .award-item {
+            margin-bottom: 0.8rem;
+        }
+
+        .edu-school,
+        .award-title {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .edu-detail,
+        .award-date {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* Projects Grid */
+        .projects-section {
+            margin-top: 0.5rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+        }
+
+        .project-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .project-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .project-tags {
+            font-size: 0.75rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            background: var(--section-bg);
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+        }
+
+        .project-summary {
+            font-size: 0.85rem;
+            color: var(--text-color);
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+
+        .project-result {
+            margin-top: 0.3rem;
+            padding-top: 0.4rem;
+            border-top: 1px dashed var(--border-color);
+            font-size: 0.8rem;
+            color: var(--text-dark);
+            background: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <!-- Header: No Changes -->
+        <header>
+
+            <div class="header-content">
+                <div class="catchphrase">코드의 끝까지 책임지는 안정성 최우선 개발자</div>
+                <h1>이수빈</h1>
+                <div class="job-title">Java 기반 웹 애플리케이션 개발자 (4년 차)</div>
+
+                <div class="contact-info">
+                    <span>📧 tnqls@gmail.com</span>
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-item">
+                        <span class="summary-icon">🚀</span>
+                        <span><strong>주도적 문제 해결:</strong> 생성형 AI 활용 개발 자동화 툴 제작으로 팀 생산성 향상 및 휴먼 에러 감소</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-icon">🛡️</span>
+                        <span><strong>안정적 운영:</strong> 배포 후 장애 최소화를 위한 꼼꼼한 테스트 케이스 작성 및 예외 처리 원칙 준수</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-icon">🔄</span>
+                        <span><strong>풀스택 역량:</strong> Java, Oracle, JS 기반의 다수 ERP 시스템 구축 및 고도화 프로젝트 완수</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Experience (Full Width + 2 Col Grid Desc) -->
+        <section class="experience-section">
+            <h2 class="section-title">💼 Experience</h2>
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div class="timeline-company">(주)더존비즈온 <span
+                            style="font-weight:400; font-size: 0.9em; color: var(--text-light);">| ERP 개발 주임연구원</span>
+                    </div>
+                    <div class="timeline-period">2022.02 - 현재 (재직중)</div>
+                </div>
+                <!-- <div class="timeline-role">ERP 개발 주임연구원</div> -->
+                <div class="timeline-desc">
+                    <ul>
+                        <li>제조, 식품, 제지 등 다양한 산업군의 차세대 ERP 시스템 구축 및 고도화</li>
+                        <li>생성형 AI(Gemini) API를 활용한 사내 개발 생산성 도구 기획 및 개발</li>
+                        <li>Java, JavaScript, Oracle 기반 풀스택 개발 및 레거시 시스템 마이그레이션</li>
+                        <li>외부 시스템(MES, 전자결재, PDA) 인터페이스 설계 및 연동 안정화</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Grid (Skills | Education | Certs&Awards) -->
+        <section class="info-grid">
+            <!-- Col 1: Skills -->
+            <div class="info-column">
+                <h2>🛠️ Skills</h2>
+                <div class="info-group">
+                    <span class="info-label">Languages & Core</span>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Oracle SQL</span>
+                        <span class="skill-tag">PL/SQL</span>
+                    </div>
+                </div>
+                <div class="info-group">
+                    <span class="info-label">Frameworks & Tools</span>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Spring Boot</span>
+                        <span class="skill-tag">Spring Batch</span>
+                        <span class="skill-tag">MyBatis</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Jira</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Col 2: Education -->
+            <div class="info-column">
+                <h2>🎓 Education</h2>
+                <div class="edu-item">
+                    <div class="edu-school">부경대학교</div>
+                    <div class="edu-detail">경제학과 학사 졸업</div>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-school">부산정보산업진흥원</div>
+                    <div class="edu-detail">웹 Full Stack 과정 수료 '21</div>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-school">부경대학교</div>
+                    <div class="edu-detail">빅데이터 Java 과정 '21</div>
+                </div>
+            </div>
+
+            <!-- Col 3: Certs & Awards -->
+            <div class="info-column">
+                <h2>📜 Certs & Awards</h2>
+                <div class="award-item">
+                    <div class="award-title">정보처리기사</div>
+                    <div class="award-date">산업인력공단</div>
+                </div>
+                <div class="award-item">
+                    <div class="award-title">컴퓨터활용능력 1급</div>
+                </div>
+                <div class="award-item">
+                    <div class="award-title">㈜체인어스 최우수 인턴</div>
+                </div>
+                <div class="award-item">
+                    <div class="award-title">YAHO 임원상 수상</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Grid -->
+        <section class="projects-section">
+            <h2 class="section-title">🚀 Key Projects</h2>
+            <div class="projects-grid">
+                <!-- 1. Dev Tool -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-title">🛠️ 개발 자동화 및 생산성 향상 툴</div>
+                        <span class="project-tags">Java, Gemini API</span>
+                    </div>
+                    <div class="project-summary">사내 프레임워크 표준 보일러플레이트 및 MyBatis XML 자동 생성 툴 개발.</div>
+                    <div class="project-result"><strong>Data:</strong> 개발 세팅 시간 단축, 휴먼 에러 감소</div>
+                </div>
+
+                <!-- 2. MES Interface -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-title">🏭 현대위아 ERP - MES 연동</div>
+                        <span class="project-tags">Spring Batch</span>
+                    </div>
+                    <div class="project-summary">ERP-MES 데이터 연동 API 설계 및 대용량 예방보전 데이터 배치 서비스 최적화.</div>
+                    <div class="project-result"><strong>Data:</strong> 배치 안정성 확보, 유지보수성 증대</div>
+                </div>
+
+                <!-- 3. LFFOOD -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-title">🍖 LFFOOD 차세대 ERP</div>
+                        <span class="project-tags">Stream API</span>
+                    </div>
+                    <div class="project-summary">영업 오더플랜 신규 개발 및 수불 데이터 처리 속도 개선. UI/UX 고도화.</div>
+                    <div class="project-result"><strong>Data:</strong> 대량 데이터 조회/처리 시간 단축</div>
+                </div>
+
+                <!-- 4. ERP Upgrade -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-title">🔌 모트라스/유니투스 ERP 고도화</div>
+                        <span class="project-tags">RESTful API</span>
+                    </div>
+                    <div class="project-summary">설비관리 고도화 및 MES 인터페이스 안정화. 현장 매뉴얼 작성 및 교육.</div>
+                    <div class="project-result"><strong>Data:</strong> 인터페이스 장애 월 1건 미만 달성</div>
+                </div>
+
+                <!-- 5. Package Custom -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-title">📦 태림포장/태림페이퍼 차세대 ERP</div>
+                        <span class="project-tags">Customization</span>
+                    </div>
+                    <div class="project-summary">설비관리 모듈 패키지 적용 및 현장 커스터마이징. 예방정비 화면 구현.</div>
+                    <div class="project-result"><strong>Data:</strong> 설비 다운타임 및 고장률 감소 기여</div>
+                </div>
+
+                <!-- 6. Finance Module -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-title">⚡ 동서발전 차세대 ERP</div>
+                        <span class="project-tags">Java, UI</span>
+                    </div>
+                    <div class="project-summary">자금관리 모듈 현업 요구사항 분석 및 신규 메뉴 화면 설계/구현.</div>
+                    <div class="project-result"><strong>Data:</strong> 자금관리 신규 기능 초기 구현 완료</div>
+                </div>
+
+                <!-- 7. WebSocket -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-title">📡 삼지전자 ERP 구축</div>
+                        <span class="project-tags">WebSocket</span>
+                    </div>
+                    <div class="project-summary">MES 백엔드 로직 개발. 대량 시리얼 생성 시 비동기 처리를 위한 웹소켓 적용.</div>
+                    <div class="project-result"><strong>Data:</strong> 타임아웃 방지 및 실시간 피드백 제공</div>
+                </div>
+
+                <!-- 8. EHS Module -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-title">🌿 EHS 패키지 개발</div>
+                        <span class="project-tags">Leadership</span>
+                    </div>
+                    <div class="project-summary">EHS 모듈 개발 리드 및 WBS 일정 관리. 그룹웨어 전자결재 연동 설계.</div>
+                    <div class="project-result"><strong>Data:</strong> 일정 준수 및 협력사 기술 지원 성공</div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>
